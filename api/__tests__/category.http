@@ -1,0 +1,41 @@
+### Create Category
+POST http://localhost:5000/trpc/v1/category.create
+Content-Type: application/json
+
+{
+  "name": "Electronics",
+  "description": "All electronic items"
+}
+
+###
+
+### Get Category by ID
+GET http://localhost:5000/trpc/v1/category.getById?input={"id": "fabd40b4-06ed-4ad8-b6c3-a59ab2abbe72"}
+
+###
+
+### Update Category (partial)
+POST http://localhost:5000/trpc/v1/category.update
+Content-Type: application/json
+
+{
+  "id": "fabd40b4-06ed-4ad8-b6c3-a59ab2abbe72",
+  "description": "Updated category description"
+}
+
+###
+
+### Delete Category
+POST http://localhost:5000/trpc/v1/category.delete
+Content-Type: application/json
+
+{
+  "id": "fabd40b4-06ed-4ad8-b6c3-a59ab2abbe72"
+}
+
+###
+
+### List Categories (pagination)
+GET http://localhost:5000/trpc/v1/category.list?input={"condition": {}, "paging": {"page": 1, "limit": 10}}
+
+###

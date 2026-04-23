@@ -1,0 +1,7 @@
+.pnpm_store
+
+node_modules
+
+# seed/
+
+.env

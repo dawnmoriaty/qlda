@@ -1,0 +1,56 @@
+### Create Order
+POST http://localhost:5000/trpc/v1/order.create
+Content-Type: application/json
+
+{
+  "userId": "fc9fa63b-f793-413f-96ee-9cbfb1e5189c",
+  "shippingAddress": "123 Main St, Hanoi",
+  "items": [
+    {
+      "productId": "1360b0db-ddfb-4e66-96e9-3b646379c7a9",
+      "quantity": 2
+    },
+    {
+      "productId": "19d5b508-9aec-47f4-8874-6468ad20e98e",
+      "quantity": 1
+    }
+  ]
+}
+
+###
+
+### Get Order by ID
+GET http://localhost:5000/trpc/v1/order.getById?input={"id":"b3c6d813-6db8-4bb0-9ef9-376d952e919b"}
+
+###
+
+### Update Order Status
+POST http://localhost:5000/trpc/v1/order.updateStatus
+Content-Type: application/json
+
+{
+  "id": "b3c6d813-6db8-4bb0-9ef9-376d952e919b",
+  "status": "SHIPPED"
+}
+
+###
+
+### Delete Order (Soft Delete)
+POST http://localhost:5000/trpc/v1/order.delete
+Content-Type: application/json
+
+{
+  "id": "REPLACE_WITH_ORDER_ID"
+}
+
+###
+
+### List Orders (Pagination, no filters)
+GET http://localhost:5000/trpc/v1/order.list?input={"condition":{},"paging":{"page":1,"limit":10}}
+
+###
+
+### List Orders (With status filter)
+GET http://localhost:5000/trpc/v1/order.list?input={"condition":{"status":"PENDING"},"paging":{"page":1,"limit":10}}
+
+###

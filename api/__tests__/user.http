@@ -1,0 +1,67 @@
+### Create User
+POST http://localhost:5000/trpc/v1/user.create
+Content-Type: application/json
+
+{
+    "email": "user1@example.com",
+    "password": "hashedpassword",
+    "firstName": "John",
+    "lastName": "Doe",
+    "status": "ACTIVE",
+    "role": "CUSTOMER",
+    "addresses": []
+}
+
+###
+
+### Get User by ID
+GET http://localhost:5000/trpc/v1/user.getById?input={"id": "5994cfc0-7f29-42eb-bfc5-818350dcb053"}
+###
+
+POST http://localhost:5000/trpc/v1/user.update
+Content-Type: application/json
+
+{
+    "id": "5994cfc0-7f29-42eb-bfc5-818350dcb053",
+    "firstName": "Jane",
+    "lastName": "Smith"
+}
+
+###
+
+### Update User (full with address)
+POST http://localhost:5000/trpc/v1/user.update
+Content-Type: application/json
+
+{
+    "id": "5994cfc0-7f29-42eb-bfc5-818350dcb053",
+    "email": "user1@example.com",
+    "password": "hashedpassword",
+    "firstName": "John",
+    "lastName": "Doe",
+    "status": "ACTIVE",
+    "role": "CUSTOMER",
+    "address": 
+      {
+        "phone": "123456789",
+        "description": "Home",
+        "city": "New York",
+        "country": "USA"
+      }
+}
+
+###
+
+### Delete User
+POST http://localhost:5000/trpc/v1/user.delete
+Content-Type: application/json
+
+{
+  "id": "5994cfc0-7f29-42eb-bfc5-818350dcb053"
+}
+
+###
+
+### List Users (pagination)
+GET http://localhost:5000/trpc/v1/user.list?input={"condition": {}, "paging": {"page": 1, "limit": 10} }
+
